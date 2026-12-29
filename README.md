@@ -94,7 +94,7 @@ Les textes à l'écran sont en **français, anglais, espagnol, allemand, italien
 
 ## Crédits / Credits
 - Armures / armors: ["Iron Man"](https://sketchfab.com/3d-models/iron-man-69dde1ad49e94852984e3d83928efd65) by [Grant Riley](https://sketchfab.com/grandriley), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modifié / changed: see `licences/MODELE-3D.txt`.
-- Son de la scène / scene sound: made for this mod from the Robot VI sounds (walking sound supplied by the mod's author), some from CC0 recordings by [BigSoundBank](https://bigsoundbank.com/servomotor-1-45-1-s2907.html) and OpenGameArt ([metal footsteps](https://opengameart.org/content/metal-footsteps-on-concrete), [mech stomp](https://opengameart.org/content/mech-stomp-step-sound)).
+- Son de la scene / scene sound: the terrace sound is made by the mod's author.
 - Canapés, bureaux, plantes / sofas, desks, plants: the game's own objects, called by name. They are not included here.
 
 **Gratuit, interdit à la vente / Free, not for sale.**

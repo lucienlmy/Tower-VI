@@ -42,7 +42,6 @@ On-screen texts are in **English, French, Spanish, German, Italian or Portuguese
 ## Good to know
 - If you stand where the tower goes, it asks you to step back before it appears.
 - The game crashes when scripts create more than 400 objects. The tower keeps itself well under that, but another mod that spawns many objects nearby can still reach the limit.
-- **Your own sound for the armor scene:** put a 26.4 s WAV file named `terrasse.wav` in `scripts/voltage_sons/perso`.
 - **Remove:** close the game and run **Desinstaller.cmd**.
 
 ---
@@ -89,7 +88,6 @@ Les textes à l'écran sont en **français, anglais, espagnol, allemand, italien
 ## Bon à savoir
 - Si vous êtes à l'endroit de la tour, elle vous demande de vous écarter avant d'apparaître.
 - Le jeu plante si des scripts créent plus de 400 objets. La tour reste bien en dessous, mais un autre mod qui crée beaucoup d'objets à côté peut atteindre la limite.
-- **Votre propre son pour la scène de l'armure :** mettez un fichier WAV de 26,4 s nommé `terrasse.wav` dans `scripts/voltage_sons/perso`.
 - **Retirer :** fermez le jeu et lancez **Desinstaller.cmd**.
 
 ---

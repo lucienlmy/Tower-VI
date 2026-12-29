@@ -8,7 +8,7 @@
 
 ## What's inside
 - **A solid tower** by the water, south of Shoreline Park: look for the yellow dot on your map.
-- **A lobby** with a big staircase, a café and a round glass elevator.
+- **A lobby** with a big staircase, a coffee bar and a round glass elevator.
 - **A top floor** with a lounge, a bar, a workshop and armors on display. You can see the city through the windows.
 - **A terrace** with a helipad, a lounge with a fire pit and an armor recharge area.
 - **With [Robot VI](https://github.com/romsito000/Robot-VI)** (optional, separate mod): land on the helipad as the robot and press **Del**. Machines come out of the floor and take the armor off.
@@ -37,7 +37,7 @@ Then:
 | Skip the scene | Enter | Circle / B |
 
 ## Language
-On-screen texts are in **English, French, Spanish, German, Italian or Portuguese**, following your game's language. Any other language shows English. To force one, edit the `CHOIX` line at the top of `scripts/lib/tower_langue.luau`. Signs painted on the walls and screens inside the tower are in French.
+On-screen texts are in **English, French, Spanish, German, Italian or Portuguese**, following your game's language. Any other language shows English. To force one, edit the `CHOIX` line at the top of `scripts/lib/tower_langue.luau`. Signs on the walls and screens inside the tower are in English for everyone.
 
 ## Good to know
 - If you stand where the tower goes, it asks you to step back before it appears.
@@ -83,7 +83,7 @@ Ensuite :
 | Passer la scène | Entrée | Rond / B |
 
 ## Langue
-Les textes à l'écran sont en **français, anglais, espagnol, allemand, italien ou portugais**, selon la langue du jeu. Pour toute autre langue, ils sont en anglais. Pour en forcer une, changez la ligne `CHOIX` en haut de `scripts/lib/tower_langue.luau`. Les panneaux peints sur les murs et les écrans de la tour sont en français.
+Les textes à l'écran sont en **français, anglais, espagnol, allemand, italien ou portugais**, selon la langue du jeu. Pour toute autre langue, ils sont en anglais. Pour en forcer une, changez la ligne `CHOIX` en haut de `scripts/lib/tower_langue.luau`. Les panneaux sur les murs et les écrans de la tour sont en anglais pour tout le monde.
 
 ## Bon à savoir
 - Si vous êtes à l'endroit de la tour, elle vous demande de vous écarter avant d'apparaître.

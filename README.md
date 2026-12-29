@@ -26,7 +26,7 @@ Then:
 3. Close the game and double-click **Installer.cmd**. If your build isn't found, drag its folder onto **Installer.cmd**.
 4. Start the game and follow the yellow dot.
 
-**Tested in game** on Tequila 0.8.1 (native version) with VISE 1.2.0, ViceHook 0.36.0 and game 1.0.2.1. Other builds have not been tested. The translations and the latest small fixes were only checked outside the game: if a text shows in the wrong language, please open an issue.
+**For VODKA, Tequila, larp and other builds** with ViceHook and VISE. Tested in game on Tequila 0.8.1 (native version) so far, with VISE 1.2.0, ViceHook 0.36.0 and game 1.0.2.1: if you try it on another build, tell us how it goes in the [Issues](https://github.com/romsito000/Tower-VI/issues). The translations and the latest small fixes were only checked outside the game: if a text shows in the wrong language, please open an issue.
 
 ## Controls
 | Where | Keyboard | Pad |
@@ -72,7 +72,7 @@ Ensuite :
 3. Fermez le jeu et double-cliquez sur **Installer.cmd**. Si votre build n'est pas trouvée, glissez son dossier sur **Installer.cmd**.
 4. Lancez le jeu et suivez le point jaune.
 
-**Testée en jeu** sur Tequila 0.8.1 (version native) avec VISE 1.2.0, ViceHook 0.36.0 et le jeu 1.0.2.1. Les autres builds n'ont pas été testées. Les traductions et les dernières petites corrections n'ont été vérifiées que hors du jeu : si un texte s'affiche dans la mauvaise langue, signalez-le dans les Issues.
+**Pour VODKA, Tequila, larp et les autres builds** qui ont ViceHook et VISE. Testée en jeu sur Tequila 0.8.1 (version native) pour l'instant, avec VISE 1.2.0, ViceHook 0.36.0 et le jeu 1.0.2.1 : si vous l'essayez sur une autre build, dites-nous si ça marche dans les [Issues](https://github.com/romsito000/Tower-VI/issues). Les traductions et les dernières petites corrections n'ont été vérifiées que hors du jeu : si un texte s'affiche dans la mauvaise langue, signalez-le dans les Issues.
 
 ## Commandes
 | Où | Clavier | Manette |

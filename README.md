@@ -2,6 +2,8 @@
 
 **A 172 m tower you can walk into, placed in your game's city.** On-screen texts follow your game's language. *(Version française plus bas.)*
 
+**New in 1.2.1** (only the installation changes): the installer no longer asks for ViceHook, which the tower does not need. It finds VISE when the Tequila 1.0 launcher installed it, and shows the build it found. New: **[install by hand](MANUAL-INSTALL.md)**.
+
 ![The terrace and helipad](images/terrasse.jpg)
 
 *Pictures on this page are previews made outside the game.*
@@ -15,18 +17,17 @@
 
 ## Install
 You need a build of your game with:
-- **[ViceHook](https://github.com/0x000NULL/vicehook/releases)**;
-- **[VISE](https://github.com/letilav0/VISE/releases/latest)** (the `VISE-Runner-Bundle-...-windows-x64.zip` file);
+- **[VISE](https://github.com/letilav0/VISE/releases/latest) 1.2.2 or newer** (the `VISE-Runner-Bundle-...-windows-x64.zip` file);
 - about **1 GB** of free disk space;
 - only for the armor scene: Robot VI and **[VI Emotes](https://github.com/skicarver522/VI-Emotes/releases)**, installed **before** the tower.
 
 Then:
 1. Download **Tower-VI.zip** from the [latest release](https://github.com/romsito000/Tower-VI/releases/latest).
 2. Right-click the zip > **Extract All**. Don't run anything from inside the zip.
-3. Close the game and double-click **Installer.cmd**. If your build isn't found, drag its folder onto **Installer.cmd**.
+3. Close the game and double-click **Installer.cmd**. It shows the builds it found: choose the one you play on. If yours isn't there, click **Other folder...** or drag its folder onto **Installer.cmd**.
 4. Start the game and follow the yellow dot.
 
-**For VODKA, Tequila, larp and other builds** with ViceHook and VISE. Tested in game on Tequila 1.0 (native version) so far, with VISE 1.2.0, ViceHook 0.36.0 and game 1.0.2.1: if you try it on another build, tell us how it goes in the [Issues](https://github.com/romsito000/Tower-VI/issues). The translations and the latest small fixes were only checked outside the game: if a text shows in the wrong language, please open an issue.
+**For VODKA, Tequila, larp and other builds** with VISE. Tested in game on Tequila 1.0 (native version) so far, with VISE 1.2.2 and game 1.0.2.1: if you try it on another build, tell us how it goes in the [Issues](https://github.com/romsito000/Tower-VI/issues). The translations and the latest small fixes were only checked outside the game: if a text shows in the wrong language, please open an issue.
 
 ## Controls
 | Where | Keyboard | Pad |
@@ -50,6 +51,8 @@ On-screen texts are in **English, French, Spanish, German, Italian or Portuguese
 
 **Une tour de 172 m, posée dans la ville de votre jeu, où l'on peut entrer.** Les textes à l'écran suivent la langue de votre jeu.
 
+**Nouveau dans la 1.2.1** (seule l'installation change) : l'installateur ne demande plus ViceHook, dont la tour n'a pas besoin. Il trouve VISE quand le launcher Tequila 1.0 l'a installé, et montre la build trouvée. Nouveau aussi : le **[guide pour installer à la main](MANUAL-INSTALL.md)**.
+
 *Les images de cette page sont des aperçus faits hors du jeu.*
 
 ## Ce qu'il y a dedans
@@ -61,18 +64,17 @@ On-screen texts are in **English, French, Spanish, German, Italian or Portuguese
 
 ## Installer
 Il vous faut une build de votre jeu avec :
-- **[ViceHook](https://github.com/0x000NULL/vicehook/releases)** ;
-- **[VISE](https://github.com/letilav0/VISE/releases/latest)** (le fichier `VISE-Runner-Bundle-...-windows-x64.zip`) ;
+- **[VISE](https://github.com/letilav0/VISE/releases/latest) 1.2.2 ou plus récent** (le fichier `VISE-Runner-Bundle-...-windows-x64.zip`) ;
 - environ **1 Go** de place libre ;
 - seulement pour la scène de l'armure : Robot VI et **[VI Emotes](https://github.com/skicarver522/VI-Emotes/releases)**, installés **avant** la tour.
 
 Ensuite :
 1. Téléchargez **Tower-VI.zip** dans la [dernière version](https://github.com/romsito000/Tower-VI/releases/latest).
 2. Clic droit sur le zip > **Extraire tout**. Ne lancez rien depuis l'intérieur du zip.
-3. Fermez le jeu et double-cliquez sur **Installer.cmd**. Si votre build n'est pas trouvée, glissez son dossier sur **Installer.cmd**.
+3. Fermez le jeu et double-cliquez sur **Installer.cmd**. Il montre les builds trouvées : choisissez celle où vous jouez. Si la vôtre n'y est pas, cliquez sur **Autre dossier...** ou glissez son dossier sur **Installer.cmd**.
 4. Lancez le jeu et suivez le point jaune.
 
-**Pour VODKA, Tequila, larp et les autres builds** qui ont ViceHook et VISE. Testée en jeu sur Tequila 1.0 (version native) pour l'instant, avec VISE 1.2.0, ViceHook 0.36.0 et le jeu 1.0.2.1 : si vous l'essayez sur une autre build, dites-nous si ça marche dans les [Issues](https://github.com/romsito000/Tower-VI/issues). Les traductions et les dernières petites corrections n'ont été vérifiées que hors du jeu : si un texte s'affiche dans la mauvaise langue, signalez-le dans les Issues.
+**Pour VODKA, Tequila, larp et les autres builds** qui ont VISE. Testée en jeu sur Tequila 1.0 (version native) pour l'instant, avec VISE 1.2.2 et le jeu 1.0.2.1 : si vous l'essayez sur une autre build, dites-nous si ça marche dans les [Issues](https://github.com/romsito000/Tower-VI/issues). Les traductions et les dernières petites corrections n'ont été vérifiées que hors du jeu : si un texte s'affiche dans la mauvaise langue, signalez-le dans les Issues.
 
 ## Commandes
 | Où | Clavier | Manette |

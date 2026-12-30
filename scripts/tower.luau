@@ -1086,6 +1086,21 @@ pcall(vise.events.on, PLACES, function(m: any)
 	if type(m) == "table" and m.qui == "armure" then scene_n, scene_veut, scene_t = tonumber(m.n) or 0, m.veut == "1", 0 end
 end)
 local places = 0 -- encore permises pendant ce passage
+-- Depuis Tequila 1.0 (vu le 30/12), une lampe deplacee juste apres sa creation peut rester affichee la ou elle est nee : une demi-hauteur trop haut, et pas tournee comme la tour.
+-- On la fait donc naitre a la bonne hauteur (metres entre son milieu et son pied), puis on la bouge de 3 cm et on la remet, deux fois, pour que l'image suive.
+local PIEDS: { [string]: number } = { tower_int_gaine_blanc = 51.21, tower_int_gaine_bleu = 61.64, tower_int_hall_blanc = 5.95, tower_int_hall_chaud = 6.13, tower_int_hall_bleu = 6.14, tower_int_hall_neon = 2.95, tower_int_hall_ecrans = 2.81, tower_int_haut_blanc = 2.52, tower_int_haut_chaud = 2.36, tower_int_haut_bleu = 1.23, tower_int_haut_ecrans = 0.98 }
+local function recaler(p: Piece, pas: number)
+	local h = p.obj
+	if h == nil or p.t > 8 or (p.suit and trajet ~= nil) then return end
+	local a = p.t
+	p.t += math.min(pas, 0.25)
+	local function passe(s: number): boolean return a < s and p.t >= s end
+	local bouge = passe(2) or passe(6)
+	if not bouge and not passe(2.5) and not passe(6.5) then return end
+	local x, y, z = monde(p.l)
+	call("ENTITY::SET_ENTITY_COORDS_NO_OFFSET", "h,v3,b,b,b,f32->", h, x, y, if bouge then z - 0.03 else z, false, false, false, 0)
+	call("ENTITY::SET_ENTITY_HEADING", "h,f32->", h, CAP + math.rad(p.tour + (if bouge then 0.3 else 0)))
+end
 -- Fait avancer la pose d'une liste de morceaux ; renvoie combien sont finis, poses, perdus, et le nombre de demandes en cours.
 local function avancer(liste: { Piece }, pas: number, libre: boolean, demandes: number, au_plus: number): (number, number, number, number)
 	local finis, poses, perdus = 0, 0, 0
@@ -1096,6 +1111,7 @@ local function avancer(liste: { Piece }, pas: number, libre: boolean, demandes: 
 		elseif p.fini then
 			finis += 1
 			if p.obj ~= nil then poses += 1 end
+			if p.genre == "lum" then recaler(p, pas) end
 		elseif p.req > 0 then
 			p.t += pas
 			local etat, h = call("VISE::_CREATE_RESULT", "u32->i32,h", p.req)
@@ -1122,7 +1138,7 @@ local function avancer(liste: { Piece }, pas: number, libre: boolean, demandes: 
 			demandes += 1
 			p.demande = if p.genre == "lum" then palier else 0
 			local mx, my, mz = monde(p.l)
-			local req = call("VISE::_CREATE_OBJECT_TRACKED", "u64,v3,b->u32", vise.mm3_64(if p.genre == "lum" then p.nom .. "_" .. palier else p.nom), mx, my, mz, false)
+			local req = call("VISE::_CREATE_OBJECT_TRACKED", "u64,v3,b->u32", vise.mm3_64(if p.genre == "lum" then p.nom .. "_" .. palier else p.nom), mx, my, mz - (PIEDS[p.nom] or 0), false)
 			p.req, p.t = if type(req) == "number" then req else 0, 0
 			if p.req == 0 then log(p.nom .. " : le jeu refuse de le creer") end
 		end

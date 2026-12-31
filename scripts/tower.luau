@@ -752,9 +752,15 @@ for _, p in DEDANS do
 end
 local PLANCHER, PIED = 0.15, 1.0      -- du pied de la cabine a son plancher ; du sol au milieu du personnage
 -- Force des lampes selon l'heure (1 la nuit, 4 en plein jour) : l'oeil du jeu se ferme le jour, une lampe de nuit y serait eteinte.
+-- la scene du premier vol : elle commence dans le garage, sous la tour. On pose tout pendant ce temps, pour la sortie du tunnel
+local film = { t = 0, heure = nil :: number?, garage = 0, garage_t = 0 }
+pcall(vise.events.on, "voltage_film:etat", function(m: any)
+	if type(m) == "table" then film.t = if m.en_cours == "1" then 300 else 0; film.heure = if m.en_cours == "1" then tonumber(m.heure) else nil end
+end)
 local function palier_heure(): number
 	local h, m = call("CLOCK::GET_CLOCK_HOURS", "->i32"), call("CLOCK::GET_CLOCK_MINUTES", "->i32")
 	local t = (if type(h) == "number" then h else 12) + (if type(m) == "number" then m else 0) / 60
+	if film.t > 0 and film.heure then t = film.heure end -- dans le garage la pendule est a 23 h 40 : les lampes de la tour sont deja a l'heure de la sortie
 	if t < 5.8 or t >= 19 then return 1 end
 	if t < 6.5 or t >= 18.3 then return 2 end
 	if t < 7.8 or t >= 17.2 then return 3 end
@@ -1083,6 +1089,7 @@ local function compter(): number
 end
 local function dire_places(n: number) pcall(vise.events.emit, PLACES, { qui = "tour", n = tostring(n) }) end
 pcall(vise.events.on, PLACES, function(m: any)
+	if type(m) == "table" and m.qui == "garage" then film.garage, film.garage_t = tonumber(m.n) or 0, 0 end
 	if type(m) == "table" and m.qui == "armure" then scene_n, scene_veut, scene_t = tonumber(m.n) or 0, m.veut == "1", 0 end
 end)
 local places = 0 -- encore permises pendant ce passage
@@ -1150,6 +1157,7 @@ local function meubler(s: Salle, pas: number, ici: boolean, lx: number, ly: numb
 	local q = trajet
 	local dans = lz > s.bas and lz < s.haut
 	if s.petit then dans = lz > 135.5 and lz < 144 and lx > -40 and lx < 0 and math.abs(ly) < 20 end -- meme boite que dans tower_armure
+	if film.t > 0 then ici, dans = true, s.bas > 0 and not s.petit end -- pendant le film : la terrasse et le dernier etage, qu'on voit de dehors ; pas l'accueil
 	local vrai = ici and (dans or (q ~= nil and q.a == s.arret))
 	if vrai then s.voulu, s.sans = true, 0 elseif s.voulu then s.sans += pas end
 	if not s.voulu then return end
@@ -1189,6 +1197,7 @@ vise.on_tick(function(dt: number)
 	if attente > 0 then return end
 	local pas = 0.25 - attente
 	attente = 0.25
+	film.t = math.max(film.t - pas, 0)
 	local ped = call("PLAYER::PLAYER_PED_ID", "->h")
 	if not vise.native.handle_valid(ped) then calme = 0; return end
 	local x, y, z = call("ENTITY::GET_ENTITY_COORDS", "h,b->v3", ped, true)
@@ -1219,7 +1228,7 @@ vise.on_tick(function(dt: number)
 	end
 	if not actif then
 		if d > PRES then return end
-		if dedans(x, y, z) then
+		if film.t <= 0 and dedans(x, y, z) then
 			if not dit then dit = true; message("Ecarte-toi : la tour va apparaitre ici.") end
 			return
 		end
@@ -1228,7 +1237,7 @@ vise.on_tick(function(dt: number)
 			attente = 5
 			return
 		end
-		if calme < CALME then return end
+		if film.t <= 0 and calme < CALME then return end
 		actif, dit = true, false
 		palier = palier_heure()
 		log(string.format("le joueur est a %.0f m : on pose la tour", d))
@@ -1250,14 +1259,16 @@ vise.on_tick(function(dt: number)
 	if scene_t > 3 then scene_n, scene_veut = 0, false end
 	local a_moi = compter()
 	dire_places(a_moi)
-	places = PLAFOND - a_moi - scene_n
+	film.garage_t += pas
+	if film.garage_t > 3 then film.garage = 0 end
+	places = PLAFOND - a_moi - scene_n - film.garage
 	local demandes = 0
 	for _, l in { PIECES, DEDANS } do
 		for _, p in l do
 			if p.req > 0 then demandes += 1 end
 		end
 	end
-	local libre = d <= LOIN and not dedans(x, y, z)
+	local libre = d <= LOIN and (film.t > 0 or not dedans(x, y, z))
 	local finis, poses, perdus
 	finis, poses, perdus, demandes = avancer(PIECES, pas, libre, demandes, ENSEMBLE)
 	if perdus > 0 then
@@ -1281,7 +1292,7 @@ vise.on_tick(function(dt: number)
 	-- l'interieur
 	if bilan and not int_actif and d < INT_PRES then
 		int_actif, int_depuis = true, 0
-	elseif int_actif and d > INT_LOIN and trajet == nil then
+	elseif int_actif and d > INT_LOIN and trajet == nil and film.t <= 0 then -- pendant le film il reste : le reposer au retour (101 objets) tombait en meme temps que la ville a charger
 		vider_dedans()
 		log("trop loin : interieur enleve")
 	end

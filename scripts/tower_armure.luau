@@ -1238,8 +1238,10 @@ end
 -- Le jeu s'arrete net au 401e objet cree par des scripts : la tour et cette scene se partagent PLAFOND places (memes chiffres dans tower.luau) et se disent ce qu'elles ont.
 local PLACES, PLAFOND = "tower:places", 290
 local tour_n, tour_t = 190, 0
+local garage_n, garage_t = 0, 0 -- le garage de la scene du premier vol
 pcall(vise.events.on, PLACES, function(m: any)
-	if type(m) == "table" and m.qui == "tour" then tour_n, tour_t = tonumber(m.n) or 0, 0 end
+	if type(m) ~= "table" then return end
+	if m.qui == "tour" then tour_n, tour_t = tonumber(m.n) or 0, 0 elseif m.qui == "garage" then garage_n, garage_t = tonumber(m.n) or 0, 0 end
 end)
 local function compter(): number
 	local n = 0
@@ -1251,7 +1253,7 @@ local function compter(): number
 end
 local function dire_places(n: number, veut: boolean) pcall(vise.events.emit, PLACES, { qui = "armure", n = tostring(n), veut = if veut then "1" else "0" }) end
 local function avancer(liste: { Objet }, pas: number): number
-	local places = PLAFOND - tour_n - compter()
+	local places = PLAFOND - tour_n - garage_n - compter()
 	local la, demandes = 0, 0
 	for _, o in liste do if o.req > 0 then demandes += 1 end end
 	for _, o in liste do
@@ -1680,6 +1682,8 @@ local function suivre(s: Scene, dt: number, ped: string)
 	if s.voix ~= nil then pcall(vise.audio.move, s.voix, x, y, z) end
 end
 local attente, sans, dit, pret, aide = 0, 0, false, false, false
+local autre_film = 0 -- secondes : la scene du premier vol (voltage_armure) est en cours, on ne dit et ne fait rien
+pcall(vise.events.on, "voltage_film:etat", function(m: any) if type(m) == "table" then autre_film = if m.en_cours == "1" then 300 else 0 end end)
 local depuis_aide = 99 -- secondes depuis que le message SUPPR etait affiche
 local portes_la, tete_t = false, 0
 local dire_t = 0
@@ -1689,7 +1693,10 @@ vise.on_tick(function(dt: number)
 	local s = scene
 	noir = if noir < noir_but then math.min(noir_but, noir + dt / 0.18) else math.max(noir_but, noir - dt / 0.45)
 	depuis_aide = if aide then 0 else depuis_aide + dt
+	autre_film = math.max(autre_film - dt, 0)
 	tour_t += dt
+	garage_t += dt
+	if garage_t > 5 then garage_n = 0 end
 	if tour_t > 5 then tour_n = 0 end -- la tour n'est pas la
 	dire_t += dt
 	if dire_t >= 0.25 then dire_t = 0; dire_places(compter(), dit) end
@@ -1748,7 +1755,9 @@ vise.on_tick(function(dt: number)
 	-- les machines et les plaques : seulement quand le robot est pres de la terrasse
 	local robot = modele == ROBOT
 	local en_haut = lz > 135.5 and lz < 144 and lx > -40 and lx < 0 and math.abs(ly) < 20 -- au dernier etage, ses meubles prennent les places de la scene
-	if not robot or en_haut or d > LOIN or lz < ZA - 60 or lz > ZA + 140 then
+	local film = autre_film > 0
+	if film then sans = math.max(sans, 6) end -- ses 96 pieces et la tour depassaient les 400 objets du jeu : il plantait
+	if film or not robot or en_haut or d > LOIN or lz < ZA - 60 or lz > ZA + 140 then
 		pret = false
 		sans += pas
 		if sans > 6 and dit then
@@ -1772,7 +1781,7 @@ vise.on_tick(function(dt: number)
 	if not pret or not anim_pret then return end
 	if math.sqrt((lx - PISTE[1]) ^ 2 + (ly - PISTE[2]) ^ 2) > PISTE[3] or math.abs(lz - ZP - 1.05) > 0.9 then return end
 	local v = call("ENTITY::GET_ENTITY_SPEED", "h->f32", ped)
-	aide = type(v) == "number" and v < 3 and call("PED::IS_PED_IN_ANY_VEHICLE", "h,b,b,b->b", ped, true, false, false) == false
+	aide = autre_film <= 0 and type(v) == "number" and v < 3 and call("PED::IS_PED_IN_ANY_VEHICLE", "h,b,b,b->b", ped, true, false, false) == false
 end)
 local bandes = 0
 vise.ui.on_hud(function()

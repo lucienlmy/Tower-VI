@@ -20,7 +20,7 @@ local TRAPPE_X = -14.6
 local JASON = "0XFBF1DAE41545B75D" -- vise-validate: model-hash
 local HEROS = { [JASON] = true, [string.upper(vise.mm3_64("player_jason"))] = true, [string.upper(vise.mm3_64("player_lucia"))] = true }
 local ROBOT = "0XD7F740ED3936A8F6" -- vise-validate: model-hash
-local EMO, SON, SON_PERSO = "vi_emotes:pose", "voltage_sons/voltage_terrasse.wav", "voltage_sons/perso/terrasse.wav" -- le fichier du joueur passe avant
+local EMO, SON, SON_PERSO = "voltage:pose", "voltage_sons/voltage_terrasse.wav", "voltage_sons/perso/terrasse.wav" -- le fichier du joueur passe avant
 local PRES, LOIN = 70, 110 -- metres autour de la terrasse : les pieces arrivent et repartent
 local SUPPR, ENTREE = 0x2E, 0x0D
 local function log(m: string) vise.log("armure: " .. m) end
@@ -1238,10 +1238,11 @@ end
 -- Le jeu s'arrete net au 401e objet cree par des scripts : la tour et cette scene se partagent PLAFOND places (memes chiffres dans tower.luau) et se disent ce qu'elles ont.
 local PLACES, PLAFOND = "tower:places", 290
 local tour_n, tour_t = 190, 0
+local entree_n = 0 -- l'armure qui tombe du ciel (voltage_entree.luau)
 local garage_n, garage_t = 0, 0 -- le garage de la scene du premier vol
 pcall(vise.events.on, PLACES, function(m: any)
 	if type(m) ~= "table" then return end
-	if m.qui == "tour" then tour_n, tour_t = tonumber(m.n) or 0, 0 elseif m.qui == "garage" then garage_n, garage_t = tonumber(m.n) or 0, 0 end
+	if m.qui == "tour" then tour_n, tour_t = tonumber(m.n) or 0, 0 elseif m.qui == "garage" then garage_n, garage_t = tonumber(m.n) or 0, 0 elseif m.qui == "entree" then entree_n = tonumber(m.n) or 0 end
 end)
 local function compter(): number
 	local n = 0
@@ -1253,7 +1254,7 @@ local function compter(): number
 end
 local function dire_places(n: number, veut: boolean) pcall(vise.events.emit, PLACES, { qui = "armure", n = tostring(n), veut = if veut then "1" else "0" }) end
 local function avancer(liste: { Objet }, pas: number): number
-	local places = PLAFOND - tour_n - garage_n - compter()
+	local places = PLAFOND - tour_n - garage_n - entree_n - compter()
 	local la, demandes = 0, 0
 	for _, o in liste do if o.req > 0 then demandes += 1 end end
 	for _, o in liste do
@@ -1293,7 +1294,7 @@ local function emettre(m: { [string]: string }) pcall(vise.events.emit, EMO, m) 
 local function hexa(h: string): string
 	return (string.gsub(h, ".", function(c) return string.format("%02x", string.byte(c)) end))
 end
-vise.events.on("vi_emotes:pose_status", function(m: any)
+vise.events.on("voltage:pose_status", function(m: any)
 	if type(m) == "table" and m.cmd == "ready" and not anim_pret then anim_pret = true end
 end)
 local function membres_libres(ped: string, oui: boolean)
@@ -1684,6 +1685,9 @@ end
 local attente, sans, dit, pret, aide = 0, 0, false, false, false
 local autre_film = 0 -- secondes : la scene du premier vol (voltage_armure) est en cours, on ne dit et ne fait rien
 pcall(vise.events.on, "voltage_film:etat", function(m: any) if type(m) == "table" then autre_film = if m.en_cours == "1" then 300 else 0 end end)
+-- l'armure mise avec VISE seul (voltage_telephone.luau) : nil = il n'est pas la, vrai = tu la portes, faux = tu viens de demander a l'enlever
+local corps: boolean? = nil
+pcall(vise.events.on, "voltage:armure", function(m: any) if type(m) == "table" then corps = m.robot == "1" end end)
 local depuis_aide = 99 -- secondes depuis que le message SUPPR etait affiche
 local portes_la, tete_t = false, 0
 local dire_t = 0
@@ -1711,7 +1715,7 @@ vise.on_tick(function(dt: number)
 		local m = call("ENTITY::GET_ENTITY_MODEL", "h->u64", ped)
 		modele = if type(m) == "string" then string.upper(m) else ""
 		-- VicePeds garde la touche SUPPR pour lui, on ne la voit pas : c'est l'echange robot -> Jason sur la piste qui lance la scene
-		if s == nil and robot_avant and ancien ~= nil and ancien ~= ped and pret and depuis_aide < 1 then
+		if s == nil and robot_avant and ancien ~= nil and ancien ~= ped and pret and depuis_aide < 1 and corps ~= true then -- corps vrai : Jason n'est la que le temps d'une sauvegarde
 			if modele == JASON then
 				aide, noir = false, 1
 				demarrer(ancien)
@@ -1724,7 +1728,7 @@ vise.on_tick(function(dt: number)
 	local suppr = vise.input.is_key_down(SUPPR) == true
 	local appui = suppr and not suppr_avant
 	suppr_avant = suppr
-	if aide and pret and appui then
+	if aide and pret and appui and corps ~= true then
 		aide = false
 		demarrer(ped)
 		return
@@ -1801,7 +1805,7 @@ vise.ui.on_hud(function()
 		vise.ui.draw_text_px(w / 2, py, t, px, 0.93, 0.97, 1, a, 1, 1)
 	end
 	if film and s ~= nil and s.t > 0.8 and s.t < 4 then ligne(langue.t("ENTREE ou ROND : passer"), h - math.max(y * 0.5 + 9 * u, 40 * u), 18 * u, 0.6) end
-	if aide and noir <= 0 then ligne(langue.t("SUPPR : enlever l'armure"), 905 * u, 24 * u, 0.92) end
+	if aide and noir <= 0 then ligne(langue.t(if corps == true then "TRIANGLE / Y (ou F) maintenu : enlever l'armure" else "SUPPR : enlever l'armure"), 905 * u, 24 * u, 0.92) end
 	if noir > 0 then vise.ui.draw_rect(0, 0, w, h, 0, 0, 0, noir, 0) end
 end)
 vise.on_unload(function(raison)
@@ -1810,4 +1814,4 @@ vise.on_unload(function(raison)
 	for _, o in objets do oter(o) end
 	dire_places(0, false)
 end)
-log("pret : pose-toi en robot sur la piste de la tour, puis SUPPR")
+log("pret : pose-toi en robot sur la piste de la tour, puis enleve l'armure")

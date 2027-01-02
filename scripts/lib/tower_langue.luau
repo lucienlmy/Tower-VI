@@ -16,6 +16,7 @@ local MOTS: { [string]: { string } } = {
 	["HAUT : dernier etage      DROITE : terrasse      BAS : accueil"] = { "UP: top floor      RIGHT: terrace      DOWN: lobby", "ARRIBA: ultimo piso      DERECHA: terraza      ABAJO: recepcion", "OBEN: oberste Etage      RECHTS: Terrasse      UNTEN: Empfang", "SU: ultimo piano      DESTRA: terrazza      GIU: ingresso", "CIMA: ultimo andar      DIREITA: terraco      BAIXO: recepcao" },
 	["Lumiere : %d %%"] = { "Light: %d %%", "Luz: %d %%", "Licht: %d %%", "Luce: %d %%", "Luz: %d %%" },
 	["ENTREE ou ROND : passer"] = { "ENTER or CIRCLE / B: skip", "INTRO o CIRCULO / B: saltar", "ENTER oder KREIS / B: ueberspringen", "INVIO o CERCHIO / B: salta", "ENTER ou CIRCULO / B: pular" },
+	["TRIANGLE / Y (ou F) maintenu : enlever l'armure"] = { "Hold TRIANGLE / Y (or F): take the armor off", "Manten TRIANGULO / Y (o F): quitarse la armadura", "DREIECK / Y (oder F) halten: Ruestung ablegen", "Tieni TRIANGOLO / Y (o F): togliere l'armatura", "Segure TRIANGULO / Y (ou F): tirar a armadura" },
 	["SUPPR : enlever l'armure"] = { "DEL: take the armor off", "SUPR: quitarse la armadura", "ENTF: Ruestung ablegen", "CANC: togliere l'armatura", "DEL: tirar a armadura" },
 }
 local RANG: { [string]: number } = { en = 1, es = 2, de = 3, it = 4, pt = 5 }

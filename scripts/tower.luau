@@ -1089,6 +1089,7 @@ local function compter(): number
 end
 local function dire_places(n: number) pcall(vise.events.emit, PLACES, { qui = "tour", n = tostring(n) }) end
 pcall(vise.events.on, PLACES, function(m: any)
+	if type(m) == "table" and m.qui == "entree" then film.entree, film.entree_t = tonumber(m.n) or 0, 0 end -- l'armure qui tombe du ciel
 	if type(m) == "table" and m.qui == "garage" then film.garage, film.garage_t = tonumber(m.n) or 0, 0 end
 	if type(m) == "table" and m.qui == "armure" then scene_n, scene_veut, scene_t = tonumber(m.n) or 0, m.veut == "1", 0 end
 end)
@@ -1259,9 +1260,11 @@ vise.on_tick(function(dt: number)
 	if scene_t > 3 then scene_n, scene_veut = 0, false end
 	local a_moi = compter()
 	dire_places(a_moi)
+	film.entree_t = (film.entree_t or 0) + pas
+	if film.entree_t > 3 then film.entree = 0 end
 	film.garage_t += pas
 	if film.garage_t > 3 then film.garage = 0 end
-	places = PLAFOND - a_moi - scene_n - film.garage
+	places = PLAFOND - a_moi - scene_n - film.garage - (film.entree or 0)
 	local demandes = 0
 	for _, l in { PIECES, DEDANS } do
 		for _, p in l do
